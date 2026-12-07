@@ -20,8 +20,6 @@ place, route and weather data.
   rebuilds a single day with your instructions.
 - **Weather:** Open-Meteo forecasts for the next 16 days. Later dates show no forecast
   rather than a guess.
-- **Budget:** Claude's estimate compared with what you actually spend, plus alerts and a
-  daily allowance.
 - **Assistant:** a chat that answers questions using the trip's real data.
 - **Map:** your stops, routes between them, place search and saved places.
 - **Export:** a printable itinerary that saves as a PDF.
@@ -98,14 +96,6 @@ Open-Meteo needs no key. Restart the backend (or `npm run dev`) after changing a
 
 New users must confirm their email before signing in (Supabase default).
 
-### Claude
-
-Easiest on your own machine: run `ant auth login` (browser sign-in to a Claude Console account).
-Or create a key at https://platform.claude.com and set `ANTHROPIC_API_KEY` in `backend/.env`.
-
-If you also use Claude Code: when it warns that its own `/login` is expiring or has ended, run
-`/login` there first. Otherwise Claude Code can switch to the Console sign-in without asking,
-which sends the conversation to that Console organization and bills it.
 
 ### Google Maps Platform
 
@@ -134,7 +124,7 @@ CI runs both on every push (`.github/workflows/ci.yml`).
 ## Security
 
 - `.env` files are git-ignored. Only `.env.example` is committed.
-- Private keys (Claude, Google server key, database URL) live only in `backend/.env`.
+- Private keys (Google server key, database URL) live only in `backend/.env`.
   `frontend/.env` holds public `VITE_*` values only.
 - Every API route checks the Supabase sign-in token and only returns the signed-in user's
   data. Another user's trip returns "not found".
@@ -144,15 +134,3 @@ CI runs both on every push (`.github/workflows/ci.yml`).
   `CORS_ORIGINS`.
 - Row Level Security is on for every table, so Supabase's public Data API can't read them.
 
-## Troubleshooting
-
-| Symptom | Fix |
-|---|---|
-| "Claude isn't set up yet" | Add `ANTHROPIC_API_KEY` to `backend/.env` and restart the backend. |
-| "Claude rejected the API key" | The key is wrong or revoked: create a new one in the Claude Console. |
-| Plans say "Unverified" and have no travel times | Add `GOOGLE_MAPS_SERVER_API_KEY`. |
-| "Google rejected the place search" | Enable Places API (New) for that key and check its restrictions. |
-| Map shows "needs a browser key" | Set `VITE_GOOGLE_MAPS_BROWSER_KEY` and restart `npm run dev`. |
-| "We couldn't find ... on the map" | Use a city name, e.g. "Porto, Portugal". |
-| "You've reached the limit for this action" | Per-user hourly limit; adjust `AI_GENERATIONS_PER_HOUR` etc. |
-| Sign-in page says "isn't set up yet" | Add the two `VITE_SUPABASE_*` values and restart `npm run dev`. |
