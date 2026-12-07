@@ -3,7 +3,8 @@
 ## The big picture
 
 ```
- Browser (React + Vite + Tailwind)
+
+Browser (React + Vite + Tailwind)
    │   pages, forms, map (Google Maps JS, browser key), charts (Recharts)
    │   Supabase JS client → login / signup (gets a JWT)
    │
