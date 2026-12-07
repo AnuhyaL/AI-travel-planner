@@ -12,7 +12,7 @@ place, route and weather data.
   
 ## What it does
 
-- **Itineraries:** Claude plans each day from real Google Places candidates and the live
+- **Itineraries:** AI(Claude) will plans each day from real Google Places candidates and the live
   forecast. Every stop shows its source ("Google Places" or "Unverified").
 - **Schedules:** each day gets start times, travel time between stops (Google Routes or a
   labelled estimate), and warnings when a place may be closed or rain is forecast.
