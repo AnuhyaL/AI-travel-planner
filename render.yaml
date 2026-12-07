@@ -1,0 +1,29 @@
+# Render blueprint for the TripWise API (https://render.com/docs/blueprint-spec).
+# Secrets are marked sync: false, so Render asks for them in its dashboard;
+# they are never stored in this file or in git.
+services:
+  - type: web
+    name: tripwise-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: CORS_ORIGINS
+        sync: false # e.g. https://tripwise.vercel.app
+      - key: DATABASE_URL
+        sync: false # Supabase Session pooler URI
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false # only for legacy HS256 projects
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: CLAUDE_MODEL
+        value: claude-opus-5-5
+      - key: GOOGLE_MAPS_SERVER_API_KEY
+        sync: false

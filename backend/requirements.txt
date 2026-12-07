@@ -1,0 +1,20 @@
+# Web framework and configuration (Phase 1)
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+httpx==0.28.1
+
+# Database and migrations (Phase 3)
+SQLAlchemy==2.1.10
+alembic==1.20.1
+psycopg[binary]==3.3.9
+
+# Verifying Supabase sign-in tokens (Phase 3)
+PyJWT[crypto]==2.15.1
+
+# AI: Claude by Anthropic (Phase 4)
+anthropic==2.17.0
+
+# Testing
+pytest==8.3.4

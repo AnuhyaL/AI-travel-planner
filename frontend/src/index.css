@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/*
+  TripWise design tokens. Tailwind v4 turns each token into utilities:
+  --color-navy → bg-navy / text-navy, --shadow-card → shadow-card,
+  --radius-card → rounded-card, --font-display → font-display.
+*/
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-cream: #f7f3ea;
+  --color-cream-dark: #efe8d8;
+  --color-sand: #e3d6bd;
+
+  --color-navy: #1b2a41;
+  --color-navy-light: #2c3e5c;
+  --color-navy-muted: #5a6780;
+
+  --color-sage: #6b8f71;
+  --color-sage-dark: #557359;
+  --color-sage-light: #dfe8dc;
+
+  --color-terracotta: #c46a4a;
+  --color-terracotta-light: #f6e3da;
+
+  --shadow-card: 0 1px 2px rgb(27 42 65 / 0.04), 0 8px 24px rgb(27 42 65 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(27 42 65 / 0.06), 0 16px 40px rgb(27 42 65 / 0.12);
+  --radius-card: 1.25rem;
+
+  --animate-fade-up: fade-up 0.5s ease-out both;
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-navy;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sage;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card bg-white shadow-card;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-navy;
+  }
+  .input {
+    @apply w-full rounded-xl border border-sand bg-white px-4 py-2.5 text-sm text-navy placeholder:text-navy-muted/60 transition outline-none focus:border-sage focus:ring-4 focus:ring-sage/15 disabled:bg-cream-dark/50;
+  }
+  .input-error {
+    @apply border-terracotta focus:border-terracotta focus:ring-terracotta/15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
