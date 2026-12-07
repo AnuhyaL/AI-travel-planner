@@ -9,6 +9,7 @@ place, route and weather data.
 - **AI:** Claude by Anthropic (official `anthropic` Python SDK, model `claude-opus-5-5`)
 - **APIs:** Google Places (New) and Routes, Open-Meteo (weather, no key)
 
+  
 ## What it does
 
 - **Itineraries:** Claude plans each day from real Google Places candidates and the live
