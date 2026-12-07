@@ -1,5 +1,5 @@
 # Runs on every push and pull request: backend tests, migrations check, frontend tests and build.
-# No secrets are needed: Claude, Google and Open-Meteo are faked in the tests.
+# No secrets are needed:  Google and Open-Meteo are faked in the tests.
 name: CI
 
 on:
